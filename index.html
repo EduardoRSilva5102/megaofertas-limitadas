@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Styles/text.css">
+    <link rel="stylesheet" href="Styles/style.css">
+    <link rel="stylesheet" href="Styles/slider.css">
+    <title>Document</title>
+</head>
+
+<body class="text">
+    <header class="header">
+        <h1>MegaOfertas Limitadas</h1>
+        <nav>
+            <ul>
+                <li></li>
+            </ul>
+        </nav>
+        <div class="botao-comprar">
+            <h1>COMPRAR</h1>
+        </div>
+    </header>
+    <main>
+        <section id="descricao">
+            <h5>edição limitada</h5>
+            <h1>Boneco Games EduUu</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eligendi, vero? Delectus vero fuga incidunt ut
+                rem
+                commodi molestiae voluptate maxime.</p>
+            <div class="botao-comprar">
+                <h1>COMPRAR</h1>
+            </div>
+        </section>
+        <div id="img-boneco">
+            <img src="Assets/leorio_toy_template.jpg" alt="Boneco Edu">
+        </div>
+        <section id="kit-sobrevivencia">
+            <h1>Incluí:</h1>
+            <div class="img-kit">
+                <img src="" alt="">
+                <h3>ojbeto 1</h3>
+                <p>descrição do objeto 1</p>
+            </div>
+            <div class="img-kit">
+                <img src="" alt="">
+                <h3>ojbeto 2</h3>
+                <p>descrição do objeto 2</p>
+            </div>
+            <div class="img-kit">
+                <img src="" alt="">
+                <h3>ojbeto 3</h3>
+                <p>descrição do objeto 3</p>
+            </div>
+        </section>
+        <section id="comparacao">
+            <div class="comparison-container" id="slider-root">
+                <img src="Assets/leorio_toy_template.jpg" class="comparison-img" alt="Versão Boneco">
+
+                <div class="comparison-img img-overlay" id="overlay">
+                    <img src="Assets/leorio_template.jpg" class="comparison-img-raw" id="img-before" alt="Versão Real">
+                    <div class="label-badge left-badge">Real</div>
+                </div>
+
+                <div class="label-badge right-badge">Boneco</div>
+
+                <div class="slider-handle" id="handle">
+                    <div class="slider-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3">
+                            <path d="m18 8 4 4-4 4M6 8l-4 4 4 4" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script>
+            const slider = document.getElementById('slider-root');
+            const overlay = document.getElementById('overlay');
+            const handle = document.getElementById('handle');
+            const imgBefore = document.getElementById('img-before');
+
+            const moveSlider = (e) => {
+                const rect = slider.getBoundingClientRect();
+
+                let x = (e.pageX || (e.touches ? e.touches[0].pageX : 0)) - rect.left;
+
+                if (x < 0) x = 0;
+                if (x > rect.width) x = rect.width;
+
+                const percent = (x / rect.width) * 100;
+
+                overlay.style.width = `${percent}%`;
+                handle.style.left = `${percent}%`;
+                imgBefore.style.width = `${rect.width}px`;
+            };
+
+            slider.addEventListener('mousemove', moveSlider);
+            slider.addEventListener('touchmove', (e) => {
+                moveSlider(e);
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                imgBefore.style.width = `${slider.offsetWidth}px`;
+            });
+            imgBefore.style.width = `${slider.offsetWidth}px`;
+        </script>
+    </main>
+</body>
+
+</html>
